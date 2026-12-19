@@ -30,7 +30,8 @@
     "@types/react": "~19.3.0",
     "typescript": "~6.0.3",
     "vitest": "5.1.2",
-    "workbox-cli": "7.4.1"
+    "workbox-cli": "7.4.1",
+    "wrangler": "4.176.0"
   },
   "scripts": {
     "start": "expo start",
@@ -40,7 +41,8 @@
     "build:web": "expo export -p web && workbox generateSW workbox-config.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "deploy": "npm run build:web && wrangler deploy"
   },
   "private": true,
   "engines": {
