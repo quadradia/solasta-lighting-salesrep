@@ -20,6 +20,7 @@ npm run web                       # http://localhost:5175
 | `npm run web` | Dev server for the browser on port 5175 |
 | `npm start` | Dev server for Expo Go or a development build |
 | `npm run build:web` | `expo export -p web` into `dist/`, then the Workbox service worker (`workbox-config.js`) |
+| `npm run deploy` | Build and publish to Cloudflare (see Deploy) |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Vitest unit tests (`test/`) |
 
@@ -62,3 +63,16 @@ together with the API's `MyWorkDtos.cs`.
 
 Answers are cached on the phone (TanStack Query persisted to AsyncStorage) so screens open with no signal; signing out
 clears them. The service worker caches only the app shell, never API answers.
+
+## Deploy
+
+Cloudflare Workers static assets (`wrangler.jsonc`) at `reps.mysolasta.com`, like the admin app:
+
+```bash
+npx wrangler login     # once
+npm run deploy         # build:web with .env.production, then wrangler deploy
+```
+
+`.env.production` holds the production Identity Server and API hosts. The origin must also be in the
+`solasta-sales-rep` client's lists (Identity Server migration `20261219_1500`) and in the API's `Cors:AllowedOrigins`.
+`public/_headers` keeps `index.html`, `sw.js` and the manifest uncached, so a deploy reaches reps at their next launch.
